@@ -1,0 +1,54 @@
+# LLMal — BINARY benign-vs-malware DETECTOR (tier-1 gate), trained on benign + drift + bazaar
+# (all aed_mixed encodings). Purpose: a gate that generalizes to BOTH malware distributions,
+# fixing the 33% bazaar false-negative of the drift-only 8-class model. kfold_10 (like bazaar).
+# Hyperparams = JE02. ⚠ /storage paths = this lab machine's LLMAL_EXP (see README).
+model: llmal
+dataset: detector_binary
+classes_num: 2
+labels: [malware, benign]
+eval_strategy: kfold_10
+
+encoded_dir: /storage/malevo_work/LLMal_experiments/encoded/detector
+csv_path:    /storage/malevo_work/LLMal_experiments/detector_labels.csv
+
+gnn:
+  gat:
+    in_channels:     64
+    hidden_channels: 128
+    num_layers:      4
+    heads:           4
+    dropout:         0.1
+    att_dropout:     0.0
+    edge_mode:       learned
+    edge_dim:        4
+    edge_embed_dim:  16
+    residual:        true
+    norm:            layer
+    max_nodes:       5000
+
+llmal:
+  K:            4
+  d_prime:      192
+  mlp_layers:   2
+  pool:         mean
+  layer_fusion: learned
+
+losses:
+  cls_weight: 1.0
+  hsic:
+    enabled:  true
+    weight:   0.1
+    rff_dim:  256
+    rff_sigma: 1.0
+  var:
+    enabled:  true
+    weight:   0.1
+    gamma:    0.1
+
+training:
+  epochs:       100
+  patience:     30
+  lr:           3.0e-3
+  weight_decay: 1.0e-5
+  batch_size:   32
+  seed:         42

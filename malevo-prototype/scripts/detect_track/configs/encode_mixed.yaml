@@ -1,0 +1,28 @@
+# LLMal — MalwareDrift + BENIGN (Detect track). Encode the MIXED corpus (drift 7 families +
+# DikeDataset benign) with a FRESH AED trained on that mix (aed.checkpoint below is missing on
+# purpose -> encode_graphs.py trains it on ceg_dir first). Avoids the aed_drift/aed_bazaar trap.
+# ⚠ The /storage paths are this lab machine's LLMAL_EXP — adjust per machine (see README).
+model: llmal
+dataset: drift_benign
+classes_num: 8
+labels: [bifrose, ceeinject, obfuscator, vbinject, vobfus, winwebsec, zegost, benign]
+
+ceg_dir:     /storage/malevo_work/LLMal_experiments/ceg/mixed
+encoded_dir: /storage/malevo_work/LLMal_experiments/encoded/mixed
+csv:         /storage/malevo_work/LLMal_experiments/drift_benign_labels.csv
+
+encoder:
+  backend: palmtree_aed
+  palmtree:
+    repo_dir:   src/LLMal/Static_Analysis/PalmTree   # relative -> resolved against the LLMal pkg root
+    batch_size: 512
+  aed:
+    checkpoint: /storage/malevo_work/LLMal_experiments/aed_mixed.pt   # missing -> train fresh on mix
+    embed_dim:  64
+    max_insns:  128
+    train_max_blocks: 50000
+    epochs:           50
+    batch_size:       256
+    lr:               1.0e-3
+    device:           null
+    workers:          0

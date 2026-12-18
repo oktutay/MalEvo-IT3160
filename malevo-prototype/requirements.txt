@@ -1,0 +1,8 @@
+# BẢN NHẸ (chỉ heuristic engine — MALEVO_ENGINE=heuristic, không cần GPU/gói LLMal).
+# Bản đầy đủ với model LLMal thật dùng uv + pyproject.toml (xem README.md mục "Chạy").
+# Lưu ý: lief>=0.16 vì pe_features.py dùng API mới (PE.Header.CHARACTERISTICS);
+# pin 0.12.3 cũ không có wheel cho Python 3.12.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+lief>=0.16

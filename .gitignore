@@ -1,0 +1,45 @@
+# =============================================================================
+# AN TOÀN — ĐỌC TRƯỚC KHI SỬA FILE NÀY
+# Thư mục LLMal/ chứa gói nghiên cứu ~29GB, trong đó có ~7.000 mẫu malware PE
+# SỐNG (LLMal/LLMal_package/data_malware/raw/{binaries,zips}).
+# TUYỆT ĐỐI KHÔNG commit/push — không bao giờ dùng `git add -f LLMal`.
+# Chi tiết: .claude/rules/safety.md và LLMal/LLMal_package/README_HANDOFF.md
+# =============================================================================
+/LLMal/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets / môi trường
+.env
+
+# Artifacts runtime của backend
+uploads/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kết quả probe/khảo sát cục bộ (Z vectors — không commit)
+malevo-prototype/scripts/*_result.npz
+
+# Thư mục thử nghiệm retrain benign (Detect track) — chứa checkpoint/data dẫn xuất từ mẫu độc, không commit
+/LLMal_experiments/
+
+# capa: rules/sigs tải riêng (~5.6M, 1045 file) — không commit, xem
+# malevo-prototype/vendor/capa/README.md để cài lại
+malevo-prototype/vendor/capa/rules/
+malevo-prototype/vendor/capa/sigs/
+
+# Model weights: thả checkpoint vào malevo-prototype/models/ (unzip-and-run). KHÔNG commit
+# (nặng + dẫn xuất mã độc). Giữ cấu trúc thư mục + README + .gitkeep.
+malevo-prototype/models/**/*.pt
+malevo-prototype/models/**/*.pth
+malevo-prototype/models/**/*.npz

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MalEvo — Malware & zero-day detection</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/styles.css">
+<script>/* đặt theme TRƯỚC khi vẽ để không chớp sáng khi tải lại */
+(function(){try{var m=localStorage.getItem('malevo.theme')||'dark';
+document.documentElement.dataset.theme =
+  m==='auto' ? (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark') : m;}catch(e){}})();</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<!-- Inline SVG icon sprite (no emoji as icons — ui-ux principle). Referenced via <use>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-upload"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M20 16.5A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+    <g id="i-alert"><path d="M10.3 3.7 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.7a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
+    <g id="i-help"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/></g>
+    <g id="i-sparkle"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8Z"/></g>
+    <g id="i-target"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></g>
+    <g id="i-grid"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></g>
+    <g id="i-list"><path d="M9 5h12"/><path d="M9 12h12"/><path d="M9 19h12"/><circle cx="4" cy="5" r="1.4"/><circle cx="4" cy="12" r="1.4"/><circle cx="4" cy="19" r="1.4"/></g>
+    <g id="i-share"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3"/><path d="m8.3 13.2 7.4 4.3"/></g>
+    <g id="i-history"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/><path d="M12 8v4.5l3 1.8"/></g>
+    <g id="i-sliders"><path d="M4 6h9"/><path d="M17 6h3"/><path d="M4 12h3"/><path d="M11 12h9"/><path d="M4 18h9"/><path d="M17 18h3"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></g>
+    <g id="i-shield-ok"><path d="M12 21.5s7.5-3.6 7.5-9.4V5.4L12 2.6 4.5 5.4v6.7c0 5.8 7.5 9.4 7.5 9.4Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></g>
+    <g id="i-shield-bad"><path d="M12 21.5s7.5-3.6 7.5-9.4V5.4L12 2.6 4.5 5.4v6.7c0 5.8 7.5 9.4 7.5 9.4Z"/><path d="M12 8v4.6"/><path d="M12 16.2h.01"/></g>
+    <g id="i-bolt"><path d="M13.2 2.5 4 14h7l-1.2 7.5L19 10h-7l1.2-7.5Z"/></g>
+    <g id="i-file"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-11Z"/><path d="M14 2.5v6h5"/></g>
+    <g id="i-dna"><path d="M4 3c0 7 16 11 16 18"/><path d="M20 3c0 7-16 11-16 18"/><path d="M7.5 7h9"/><path d="M7.5 17h9"/></g>
+    <g id="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2"/><path d="M12 19.3v2.2"/><path d="m4.9 4.9 1.6 1.6"/><path d="m17.5 17.5 1.6 1.6"/><path d="M2.5 12h2.2"/><path d="M19.3 12h2.2"/><path d="m4.9 19.1 1.6-1.6"/><path d="m17.5 6.5 1.6-1.6"/></g>
+    <g id="i-moon"><path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/></g>
+    <g id="i-monitor"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M9 20.5h6"/><path d="M12 16.5v4"/></g>
+    <g id="i-refresh"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 4v5.5H15"/></g>
+    <g id="i-chevron"><path d="m9 5 7 7-7 7"/></g>
+    <g id="i-caret"><path d="m6 9 6 6 6-6"/></g>
+    <g id="i-dots"><circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/></g>
+    <g id="i-trash"><path d="M3.5 6h17"/><path d="M9 6V4.2A1.7 1.7 0 0 1 10.7 2.5h2.6A1.7 1.7 0 0 1 15 4.2V6"/><path d="M18.5 6 17.6 20a2 2 0 0 1-2 1.9H8.4a2 2 0 0 1-2-1.9L5.5 6"/></g>
+    <g id="i-layers"><path d="m12 2.5 9 4.7-9 4.8-9-4.8 9-4.7Z"/><path d="m3 12.5 9 4.8 9-4.8"/><path d="m3 17.3 9 4.8 9-4.8"/></g>
+  </defs>
+</svg>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ============================ SIDEBAR ============================ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="/static/logo.png" alt="">
+      <div class="brand-txt">
+        <span class="brand-name">Mal<span>Evo</span></span>
+        <span class="brand-sub">Static Analysis Platform</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-tab="scan"
+        data-title="Overview" data-sub="Analyze PE files and detect benign or malicious behavior">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Overview</button>
+      <button class="nav-item" data-goto="uploadCard"
+        data-title="Analysis queue" data-sub="Files being analyzed in this session — one at a time">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-list"/></svg>Analysis Queue</button>
+      <button class="nav-item" data-goto="familyCard"
+        data-title="Family match" data-sub="Which known malware family the sample resembles">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-share"/></svg>Family Match</button>
+      <button class="nav-item" data-goto="attackBlock"
+        data-title="MITRE ATT&amp;CK" data-sub="Capabilities matched statically by capa, mapped to ATT&amp;CK">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg>MITRE ATT&amp;CK</button>
+      <button class="nav-item" data-goto="aiCard"
+        data-title="AI analyst report" data-sub="A frozen LLM rewrites the evidence into a SOC-ready narrative">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>AI Analyst Report</button>
+
+      <div class="nav-sep"></div>
+
+      <button class="nav-item" data-tab="drift"
+        data-title="Time Travel" data-sub="Trained on old malware, tested on malware never seen before">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Time Travel</button>
+      <button class="nav-item" data-tab="evo"
+        data-title="Evolution &amp; Alerts" data-sub="Early warnings and how tracked families mutate over time">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-alert"/></svg>Evolution &amp; Alerts</button>
+      <button class="nav-item" data-tab="history"
+        data-title="File History" data-sub="Every file analyzed on this browser — stored locally, never uploaded again">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-history"/></svg>File History</button>
+      <button class="nav-item" data-tab="settings"
+        data-title="Settings" data-sub="Display preferences and engine status">
+        <svg class="icon" viewBox="0 0 24 24"><use href="#i-sliders"/></svg>Settings</button>
+    </nav>
+
+    <div class="side-foot">
+      <div id="engineStatus" class="sys-card">
+        <div class="sys-head"><span class="dot"></span><span class="ttl">System status</span></div>
+        <div class="txt">Connecting…</div>
+        <div class="sys-detail" id="sysDetail"></div>
+      </div>
+      <div class="about-card">
+        <b>About MalEvo</b>
+        Static PE analysis — malware family classification, a zero-day novelty signal and
+        evidence-bound explanation. Files are never executed.
+      </div>
+      <div class="theme-row" role="group" aria-label="Theme">
+        <button class="theme-ico" data-theme-set="light" title="Light theme" aria-label="Light theme">
+          <svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg></button>
+        <button class="theme-ico" data-theme-set="dark" title="Dark theme" aria-label="Dark theme">
+          <svg class="icon" viewBox="0 0 24 24"><use href="#i-moon"/></svg></button>
+        <button class="theme-ico" data-theme-set="auto" title="Match system" aria-label="Match system theme">
+          <svg class="icon" viewBox="0 0 24 24"><use href="#i-monitor"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================= MAIN ============================= -->
+  <div class="main">
+    <header class="pagehead">
+      <div class="ph-txt">
+        <h1 id="pageTitle">Overview</h1>
+        <p id="pageSub">Analyze PE files and detect benign or malicious behavior</p>
+      </div>
+      <div class="ph-right">
+        <button id="refreshBtn" class="upd" type="button" title="Refresh engine status">
+          <span id="lastUpdated">Connecting…</span>
+          <svg class="icon" viewBox="0 0 24 24"><use href="#i-refresh"/></svg>
+        </button>
+        <button id="themeBtn" class="theme-btn" type="button">
+          <svg class="icon t-ico" viewBox="0 0 24 24"><use href="#i-moon"/></svg>
+          <span class="t-lbl">Dark</span>
+          <svg class="icon t-caret" viewBox="0 0 24 24"><use href="#i-caret"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ======================= TAB 1: SCAN ======================= -->
+      <section id="scan" class="panel active">
+        <div class="dash">
+
+          <!-- 1 · upload + queue -->
+          <div class="card upload-card" id="uploadCard">
+            <div class="card-head"><span class="step">1</span>
+              <h2>Upload PE file for static analysis</h2></div>
+            <p class="muted small">Files are never executed — only their static structure and
+              behavior are read. Drop several at once; they are analyzed one by one.</p>
+            <div id="drop" class="dropzone">
+              <input type="file" id="fileInput" hidden multiple>
+              <div class="dz-inner">
+                <div class="dz-icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-upload"/></svg></div>
+                <div>Drag &amp; drop files here, or <span class="link">choose files</span></div>
+                <div class="muted small dz-hint">Up to a few files at a time</div>
+              </div>
+            </div>
+            <div id="queueHead" class="q-bar-head hidden">
+              <span class="ttl">Analysis queue</span>
+              <button id="queueClear" class="q-clear" type="button">Clear all</button>
+            </div>
+            <div id="queue" class="queue"></div>
+          </div>
+
+          <!-- trạng thái rỗng: chiếm đúng chỗ của khối kết quả để layout không nhảy -->
+          <div class="card empty-card" id="emptyState">
+            <svg class="icon big" viewBox="0 0 24 24"><use href="#i-layers"/></svg>
+            <h3 class="es-ttl">No analysis yet</h3>
+            <p class="muted small">Drop a <code>.exe</code> or <code>.dll</code> on the left. The
+              verdict, zero-day signal, family match and evidence appear here.</p>
+          </div>
+
+          <!-- khối kết quả — display:contents nên các thẻ con nằm thẳng trong lưới .dash -->
+          <div id="result" class="result-cards hidden">
+
+            <div class="card verdict-card" id="verdictCard">
+              <div id="verdictBox" class="verdict"></div>
+              <div id="fallbackNotice" class="hidden"></div>
+              <div id="warnings"></div>
+            </div>
+
+            <section class="card explain-card">
+              <h3 class="explain-head"><svg class="icon" viewBox="0 0 24 24"><use href="#i-help"/></svg>Explanation — why this verdict?</h3>
+              <p id="explanation" class="explanation"></p>
+            </section>
+
+            <div class="tiles" id="tilesRow">
+              <div id="noveltyGauge" class="hidden"></div>
+              <div id="metrics" class="metrics"></div>
+              <div class="side-fileinfo">
+                <h3><span>File info</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-file"/></svg></h3>
+                <ul id="fileinfo" class="kv"></ul>
+              </div>
+            </div>
+
+            <!-- 2 · family match (+ MITRE ATT&CK bên trong, như bố cục mẫu) -->
+            <div class="card fam-card" id="familyCard">
+              <div class="card-head"><span class="step">2</span><h2 id="familyHead">Family match</h2></div>
+              <div id="familyRanking"></div>
+              <section id="attackBlock" class="attack-block hidden">
+                <h3 class="explain-head"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg>MITRE ATT&amp;CK — behaviors (capa)</h3>
+                <button id="attackBtn" class="ai-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg><span class="btn-label">Map MITRE ATT&amp;CK</span></button>
+                <div id="attackResult" class="attack-result hidden"></div>
+              </section>
+            </div>
+
+            <!-- 3 · AI analyst report -->
+            <div class="card ai-card" id="aiCard">
+              <div class="card-head"><span class="step">3</span><h2>AI analyst report</h2></div>
+              <section id="aiBlock" class="ai-block hidden">
+                <p class="muted small ai-hint">A frozen LLM rewrites the evidence above (family,
+                  novelty, IG blocks<span id="aiAttackHint"></span>) into a SOC-ready narrative —
+                  it never invents behavior.</p>
+                <button id="aiReportBtn" class="ai-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg><span class="btn-label">Generate AI analyst report</span></button>
+                <div id="aiReport" class="ai-report hidden"></div>
+              </section>
+              <p class="muted small ai-off" id="aiOff">The report needs an LLM key on the server
+                (<code>OPENAI_API_KEY</code>) and a model-backed result.</p>
+            </div>
+
+            <!-- raw evidence -->
+            <div class="card details-card">
+              <h2>Analysis details</h2>
+              <p class="muted small">View raw results, extracted features and model outputs.</p>
+              <button id="detailsToggle" class="details-toggle" type="button" aria-expanded="false">
+                <span class="dt-text">Show details</span><span class="dt-caret">›</span>
+              </button>
+            </div>
+
+            <div id="detailsPanel" class="card details-panel hidden">
+              <div id="evidenceWrap">
+                <h3>Evidence — suspicious APIs</h3>
+                <ul id="evidence" class="evidence"></ul>
+              </div>
+              <div id="evidenceNodesWrap" class="hidden">
+                <h3>Decision evidence — influential code blocks (IG)</h3>
+                <div id="evidenceNodes"></div>
+              </div>
+              <div id="techDetails"></div>
+            </div>
+          </div>
+
+          <!-- recent analyses -->
+          <div class="card recent-card">
+            <div class="card-head row">
+              <h2>Recent analyses</h2>
+              <button class="link-btn" data-tab="history" type="button">View all
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-chevron"/></svg></button>
+            </div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr>
+                  <th>File name</th><th>Verdict</th><th>Family</th><th class="num">Confidence</th>
+                  <th class="num">Analysis time</th><th>Date &amp; time</th><th></th>
+                </tr></thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= TAB 2: DRIFT ======================= -->
+      <section id="drift" class="panel">
+        <div class="card">
+          <h2>"Time travel" experiment</h2>
+          <p class="muted small">Trained on <b>old</b> malware, tested on <b>new</b> malware never seen before.</p>
+          <div class="chart-wrap"><canvas id="driftChart"></canvas></div>
+          <div id="driftStats" class="stat-row"></div>
+          <p id="driftNote" class="muted small"></p>
+        </div>
+      </section>
+
+      <!-- ===================== TAB 3: EVOLUTION ===================== -->
+      <section id="evo" class="panel">
+        <div class="card">
+          <h2>Early warnings</h2>
+          <div id="alerts"></div>
+        </div>
+        <div class="card">
+          <h2>Malware evolution tree</h2>
+          <div id="evolution"></div>
+        </div>
+      </section>
+
+      <!-- ====================== TAB 4: HISTORY ====================== -->
+      <section id="history" class="panel">
+        <div class="card">
+          <div class="card-head row">
+            <div>
+              <h2>File history</h2>
+              <p class="muted small">Kept in this browser only (localStorage) — the files themselves
+                are never stored. Click a row to reopen its report.</p>
+            </div>
+            <button id="historyClear" class="q-clear" type="button">
+              <svg class="icon" viewBox="0 0 24 24"><use href="#i-trash"/></svg>Clear history</button>
+          </div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead><tr>
+                <th>File name</th><th>Verdict</th><th>Family</th><th class="num">Confidence</th>
+                <th class="num">Analysis time</th><th>Date &amp; time</th><th></th>
+              </tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================== TAB 5: SETTINGS ===================== -->
+      <section id="settings" class="panel">
+        <div class="set-grid">
+          <div class="card">
+            <h2>Appearance</h2>
+            <p class="muted small">Stored in this browser.</p>
+            <h3>Theme</h3>
+            <div class="seg" role="group" aria-label="Theme">
+              <button class="seg-btn" data-theme-set="light" type="button">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg>Light</button>
+              <button class="seg-btn" data-theme-set="dark" type="button">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-moon"/></svg>Dark</button>
+              <button class="seg-btn" data-theme-set="auto" type="button">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-monitor"/></svg>System</button>
+            </div>
+            <h3>Behavior</h3>
+            <label class="opt"><input type="checkbox" id="optAutoDetails">
+              <span><b>Expand “Analysis details” automatically</b>
+                <em>Show raw evidence, IG blocks and model output as soon as a result lands.</em></span></label>
+            <label class="opt"><input type="checkbox" id="optKeepHistory" checked>
+              <span><b>Keep file history</b>
+                <em>Remember verdicts of analyzed files in this browser (no file content is stored).</em></span></label>
+          </div>
+
+          <div class="card">
+            <h2>Engine</h2>
+            <p class="muted small">Read from <code>/api/health</code> — server-side configuration.</p>
+            <ul class="kv" id="engineInfo"></ul>
+            <div class="notice info">Analysis is <b>static only</b>: samples are parsed as bytes
+              (LIEF / Ghidra), never executed.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">MalEvo prototype · SCIC 2026 · Team SoICT_Life4Sec</footer>
+  </div>
+</div>
+
+<!-- popover menu cho từng dòng bảng (View report / Remove) -->
+<div id="rowMenu" class="row-menu hidden"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

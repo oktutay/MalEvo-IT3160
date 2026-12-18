@@ -1,0 +1,11 @@
+# Không commit payload test (PE lành copy từ Ghidra bundle + tensor malware đã encode
+# dẫn xuất từ corpus). CHỈ commit tài liệu: README của demo/, README từng folder, MANIFEST.
+benign/*
+malware/*
+!benign/README.md
+!malware/README.md
+!malware/MANIFEST.csv
+# live/ = SYMLINK trỏ vào mẫu PE sống trong corpus (không có byte nào ở đây, nhưng git sẽ
+# commit chính đường dẫn symlink → vẫn chặn tuyệt đối).
+live/*
+!live/README.md

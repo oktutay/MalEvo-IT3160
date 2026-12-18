@@ -1,0 +1,17 @@
+# Encode BAZAAR CEGs with the FRESH aed_mixed (Detect model's encoder) to test whether the
+# Detect gate rejects bazaar-family malware. aed_mixed.pt EXISTS (from the Detect run) -> loads,
+# no retrain. ⚠ /storage paths = this lab machine's LLMAL_EXP — adjust per machine (see README).
+model: llmal
+dataset: bazaar_mixed
+ceg_dir:     /storage/data_malware/LLMal/ceg/bazaar
+encoded_dir: /storage/malevo_work/LLMal_experiments/encoded/bazaar_mixed
+csv:         /storage/data_MalEvo/LLMal_package/data_malware/raw/csv/MalwareBazaar_Labels.csv
+encoder:
+  backend: palmtree_aed
+  palmtree:
+    repo_dir:   src/LLMal/Static_Analysis/PalmTree
+    batch_size: 512
+  aed:
+    checkpoint: /storage/malevo_work/LLMal_experiments/aed_mixed.pt
+    embed_dim:  64
+    max_insns:  128
