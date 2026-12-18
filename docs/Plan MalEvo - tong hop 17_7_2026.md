@@ -48,7 +48,7 @@ thấp); Docker/CI; timeout cứng cho Ghidra; số time-travel thật; slide pi
   chứng minh tương đương — trung thực học thuật cao.
 - Giải thích **kiểm chứng được** (IG evidence) — khác biệt cốt lõi so với Code Insight/DIANNA.
 - An toàn thiết kế: 100% tĩnh, mẫu độc bị cô lập khỏi git, quy tắc trong
-  `.claude/rules/safety.md`.
+  quy tắc an toàn của dự án (chỉ phân tích tĩnh).
 - Năng lực chống drift là lợi thế cạnh tranh số 1 (tab Du hành thời gian).
 
 **Điểm yếu / giới hạn ĐÃ ĐO (không giấu — dùng khi trả lời giám khảo)**:
@@ -116,7 +116,7 @@ thứ 2), **YARA** (chuẩn công nghiệp, họ có chữ ký bắt ngay tầng
 ### 2.2. Nguyên tắc tích hợp model (giữ contract) — ĐÃ HIỆN THỰC
 `backend/engine/` = một interface `AnalysisEngine`, hai engine (`HeuristicEngine` fallback
 + demo; `GNNEngine` model thật), chọn qua env. Contract JSON cũ + field additive. Chi tiết:
-`.claude/Docs/architecture.md`.
+`FEATURES.md`.
 
 ## 3. Thư viện tri thức & RAG — ĐÃ THU HẸP (cập nhật 18/7)
 
@@ -140,7 +140,7 @@ có bằng chứng). Nên **BỎ** thư viện tri thức generic + trang tra c�
   planning). Backlog: GitHub Issues/Projects. DoD: code chạy + test tối thiểu + demo được.
 - **Secure SDLC** (NIST SSDF/OWASP SAMM rút gọn): threat modeling nhẹ; PR review bắt buộc
   vào `main`; secrets scanning; SAST (`bandit` + `pip-audit`) trong CI; input hardening
-  (✅ một phần 17/7: size limit, suffix, OOM); an toàn mẫu thử (`.claude/rules/safety.md`).
+  (✅ một phần 17/7: size limit, suffix, OOM); an toàn mẫu thử (quy tắc an toàn của dự án (chỉ phân tích tĩnh)).
 - **MLOps-lite**: version hóa weights (tag ngày + dataset), lưu eval kèm mỗi bản; số
   time-travel lấy từ vòng eval của chính nhóm (thay số bài báo).
 

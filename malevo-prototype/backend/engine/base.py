@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Interface chung cho các engine phân tích (theo SDLC plan §2.2).
 
-Mọi engine trả về đúng schema JSON hiện có (xem .claude/Docs/api-reference.md):
+Mọi engine trả về đúng schema JSON hiện có (xem malevo-prototype/backend/main.py):
 verdict / label / confidence / family / family_ranking / zero_day / packed /
 evidence / explanation — cộng thêm field mới (additive, không phá contract):
 

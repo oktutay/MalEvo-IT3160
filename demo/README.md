@@ -6,7 +6,7 @@ Bộ công cụ demo nhanh: file test sẵn + script chạy model thật. **Nộ
 
 ## ⚠ An toàn (đọc trước)
 
-Theo `.claude/rules/safety.md`: **không bao giờ copy mẫu mã độc thực thi ra khỏi corpus** /
+Theo quy tắc an toàn của dự án (chỉ phân tích tĩnh): **không bao giờ copy mẫu mã độc thực thi ra khỏi corpus** /
 vào cây làm việc. Vì vậy ở đây:
 - File `.exe`/`.dll` đều là **PE LÀNH** (từ Ghidra bundle) — an toàn.
 - Muốn demo mã độc thật → dùng **tensor `.pt` đã encode** (phi thực thi) qua `run_demo.py`.

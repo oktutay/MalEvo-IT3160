@@ -5,7 +5,7 @@ MalEvo dùng [capa](https://github.com/mandiant/capa) để ánh xạ khả năn
 KHÔNG xung đột dependency với env torch/PyG của engine chính (`vivisect`/`smda`).
 
 **An toàn**: capa phân tích **tĩnh** (disassemble bằng vivisect, KHÔNG thực thi file) —
-khớp `.claude/rules/safety.md`.
+khớp quy tắc an toàn của dự án (chỉ phân tích tĩnh).
 
 Backend: `backend/engine/attack.py` (gọi capa) + endpoint `POST /api/analyze-attack` (nút
 "🎯 Map MITRE ATT&CK" trong UI, theo yêu cầu). Cờ `/api/health` → `attack: true/false`.

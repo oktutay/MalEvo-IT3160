@@ -35,7 +35,7 @@ njRAT, Trickbot) → trả JSON đúng contract cũ (frontend không phải sử
 
 - Gói `LLMal/` chứa **~7.000 mẫu malware sống** (MalwareBazaar + MalwareDrift) trong khi
   repo có remote GitHub **công khai** và trước đó **không có `.gitignore`** → đã thêm
-  `.gitignore` chặn cứng toàn bộ `LLMal/` + cập nhật `.claude/rules/safety.md`. Tuyệt đối
+  `.gitignore` chặn cứng toàn bộ `LLMal/` + cập nhật quy tắc an toàn của dự án (chỉ phân tích tĩnh). Tuyệt đối
   không ai chạy `git add -f LLMal`.
 - Gỡ 5 file `__pycache__` khỏi git; `README.md` root viết lại (trước đó là UTF-16, chỉ có
   đúng 1 dòng).

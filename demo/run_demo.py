@@ -12,7 +12,7 @@ ra họ mã độc + %, KHÔNG kết luận benign (kể cả với file lành).
   2. MALWARE đã ENCODE (tensor .pt phi thực thi — tức thì, KHÔNG có file chạy được):
        python demo/run_demo.py --encoded demo/malware/njrat__000e...pt
      → chạy model trên tensor, in họ + novelty + verdict THẬT. Cách demo malware thật
-       AN TOÀN (không đặt file .exe malware vào cây làm việc — .claude/rules/safety.md).
+       AN TOÀN (không đặt file .exe malware vào cây làm việc — quy tắc an toàn của dự án (chỉ phân tích tĩnh)).
 
 AN TOÀN: chế độ (1) chỉ parse tĩnh PE; chế độ (2) chỉ đọc tensor số (không thực thi).
 """

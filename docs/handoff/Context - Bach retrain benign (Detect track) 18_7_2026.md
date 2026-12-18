@@ -21,7 +21,7 @@
   **`<thư-mục-gốc-repo>/LLMal_experiments/`** (mình đã thêm vào `.gitignore`
   — chứa data/checkpoint dẫn xuất từ mẫu độc, KHÔNG commit).
 - Benign xử lý **tĩnh** như mọi file: Ghidra/LIEF parse bytes, KHÔNG chạy, KHÔNG copy mẫu
-  malware ra ngoài cây corpus. (Quy tắc: `.claude/rules/safety.md`.)
+  malware ra ngoài cây corpus. (Quy tắc: quy tắc an toàn của dự án (chỉ phân tích tĩnh).)
 - Đọc code gói LLMal read-only; import/gọi script của gói, đừng sửa file trong `LLMal/`.
 
 ## 2. Gom + lọc benign

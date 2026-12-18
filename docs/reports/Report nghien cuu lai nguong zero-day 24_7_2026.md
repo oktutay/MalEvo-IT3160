@@ -3,7 +3,7 @@
 **Mục đích: chuẩn bị demo cho thấy MalEvo KHÔNG chỉ phân loại (cls) mà là DETECT (độc/lành) →
 DỰ ĐOÁN họ mã độc → PHÁT HIỆN zero-day. Ba bảng dưới (KNOWN / BENIGN / ZERO-DAY) đều đã chấm
 qua CHÍNH engine sản phẩm (`backend/engine/gnn.py`, cả 2 tầng) hôm nay — chỉ nêu tên/sha +
-đường dẫn corpus, thao tác file do team tự làm (`.claude/rules/safety.md`).**
+đường dẫn corpus, thao tác file do team tự làm (quy tắc an toàn của dự án (chỉ phân tích tĩnh)).**
 
 > Ngưỡng dùng để chấm = **mặc định hiện tại** (`MALEVO_NOVELTY_THRESHOLD=0.6`,
 > `MALEVO_ZERO_DAY_THRESHOLD=0.55`) — KHÔNG đổi gì trong code. Xem §5 nếu muốn cân nhắc hạ ngưỡng.

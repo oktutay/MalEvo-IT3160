@@ -14,7 +14,7 @@ Toàn bộ code pipeline (disasm/CEG/encode/model/IG) được import TRỰC TI�
 LLMal (mặc định: <repo>/LLMal/LLMal_package/LLMal, đổi qua env MALEVO_LLMAL_ROOT) —
 không copy code, để bản của Bách là nguồn sự thật duy nhất.
 
-GIỚI HẠN V1 (xem .claude/Docs/architecture.md):
+GIỚI HẠN V1 (xem FEATURES.md):
 - Model bazaar (JE02) là bộ phân loại 6 HỌ MÃ ĐỘC, KHÔNG có lớp "lành tính" → verdict
   độc/lành vẫn do heuristic quyết (kiến trúc 2 tầng); model gán họ + độ tin cậy.
   Field `verdict_basis` cho biết verdict do "model" hay "heuristic" quyết (minh bạch).

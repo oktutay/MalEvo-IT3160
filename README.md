@@ -125,8 +125,7 @@ chức nào vận hành dịch vụ quét file nội bộ (kiểu VirusTotal ri�
   malware chạy trước bộ phân loại họ), FN 1.54% / FPR 3.07% trên benign giữ lại. Lộ trình còn
   lại: mở rộng corpus benign, YARA triage, xuất báo cáo PDF, RAG bám mô tả MITRE, tích hợp SIEM.
 
-> Chi tiết kỹ thuật & tính năng: xem [`FEATURES.md`](FEATURES.md) và
-> [`.claude/Docs/architecture.md`](.claude/Docs/architecture.md).
+> Chi tiết kỹ thuật & tính năng: xem [`FEATURES.md`](FEATURES.md).
 
 ---
 
@@ -141,15 +140,3 @@ chức nào vận hành dịch vụ quét file nội bộ (kiểu VirusTotal ri�
 **Ba con số đinh khi thuyết trình**: `~12 giây/file (không cần GPU/sandbox)` · `giảm F1 do
 drift chỉ 11.62 vs 32.23 trung bình ngành` · `giải thích bám bằng chứng, kiểm định bằng
 deletion sweep`.
-
----
-
-## 7. Lưu ý trung thực (để trả lời giám khảo, không bị vặn)
-Prototype làm rất tốt **phân loại + phân tích + giải thích** mã độc, và nay **đã có phát hiện
-lành/độc** (track Detect — kiến trúc 2 tầng: detector benign-vs-malware chạy trước bộ phân loại
-họ; **FN 1.54% / FPR 3.07%** trên benign giữ lại). ⚠ Trung thực: cổng benign mạnh với benign
-giống tập train nhưng benign LẠ/khác phân phối (vd mẫu Ghidra WinHelloCPP) có thể bị gán nhầm —
-đang mở rộng corpus benign (System32/PortableApps/đóng gói) để cứng hoá; FPR benign đóng gói
-chưa đo. MalEvo vẫn định vị là **tầng phân tích cho SOC**, *không* hứa thay thế antivirus endpoint.
-File đóng gói nặng (packed) là giới hạn chung của phân tích tĩnh → unpacking ở roadmap. Định vị
-trung thực kèm số đo cụ thể chính là điểm mạnh khi đối thoại với giám khảo kỹ thuật.

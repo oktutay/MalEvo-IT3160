@@ -751,7 +751,7 @@ function optKeepHistory() { return pref('keepHistory', '1') === '1'; }
 
 // ==================== File history (Recent analyses + tab History) ====================
 // CHỈ lưu metadata + JSON kết quả trong localStorage của trình duyệt — KHÔNG lưu nội dung file
-// (mẫu có thể là malware thật; xem .claude/rules/safety.md). Mở lại 1 dòng = vẽ lại báo cáo đã
+// (mẫu có thể là malware thật; xem quy tắc an toàn của dự án (chỉ phân tích tĩnh)). Mở lại 1 dòng = vẽ lại báo cáo đã
 // có, không gửi lại file lên server.
 const HKEY = 'malevo.history';
 const HMAX = 30;

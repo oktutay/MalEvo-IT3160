@@ -2,7 +2,7 @@
 
 Tất cả file `.exe` ở đây là **phần mềm LÀNH** (lấy từ Ghidra bundle) — an toàn, phân tích
 **tĩnh 100%** (Ghidra/LIEF đọc bytes, không bao giờ thực thi). File bị `.gitignore` (chỉ
-README này được commit). Xem `.claude/rules/safety.md`.
+README này được commit). Xem quy tắc an toàn của dự án (chỉ phân tích tĩnh).
 
 ## Dùng để demo cái gì
 
@@ -27,6 +27,6 @@ README này được commit). Xem `.claude/rules/safety.md`.
 | `WinHelloCPP.exe` | Ghidra bundle | ⚠ đồ thị nhỏ/OOD → detector có thể chấm nhầm "malware" (giới hạn benign lạ đã biết) |
 
 ## ⚠ Vì sao không có "mã độc unpacked" ở đây
-`.claude/rules/safety.md`: không copy mẫu mã độc thực thi ra khỏi corpus / vào cây làm việc.
+quy tắc an toàn của dự án (chỉ phân tích tĩnh): không copy mẫu mã độc thực thi ra khỏi corpus / vào cây làm việc.
 Muốn demo ATT&CK trên mã độc unpacked thật → làm trong **VM cô lập**, dùng mẫu của nhóm,
 không đặt ở repo. Malware để demo ở đây là **tensor đã encode** trong `demo/malware/`.

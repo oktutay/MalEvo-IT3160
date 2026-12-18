@@ -77,8 +77,7 @@ lớp bổ trợ (ATT&CK, LLM) gọi theo yêu cầu. Nhãn **REAL / MÔ PHỎNG
 | Số drift tab "Du hành thời gian" | MÔ PHỎNG (số bài báo) |
 | Cây tiến hóa & alerts | MINH HỌA |
 
-Chi tiết đầy đủ: [`.claude/Docs/architecture.md`](.claude/Docs/architecture.md) ·
-API: [`.claude/Docs/api-reference.md`](.claude/Docs/api-reference.md).
+Chi tiết kỹ thuật của backend: [`malevo-prototype/backend/CLAUDE.md`](malevo-prototype/backend/CLAUDE.md).
 
 ---
 
@@ -117,7 +116,7 @@ Bộ file demo + cách demo: [`demo/README.md`](demo/README.md).
 
 ## 6. ⚠ An toàn
 - Công cụ **chỉ phân tích tĩnh** (parse bytes bằng LIEF/Ghidra/vivisect) — **không bao giờ
-  thực thi** file được phân tích. Quy tắc: [`.claude/rules/safety.md`](.claude/rules/safety.md).
+  thực thi** file được phân tích. Mọi mẫu chỉ được xử lý ở dạng byte.
 - Thư mục `LLMal/` (chỉ trên máy dev, ~29GB) chứa **mẫu mã độc thật** — tuyệt đối không
   commit/push, không giải nén/thực thi ngoài môi trường cô lập.
 
@@ -129,7 +128,6 @@ Bộ file demo + cách demo: [`demo/README.md`](demo/README.md).
 | `demo/` | File test + `run_demo.py` (model thật) |
 | `docs/` | Plan sống, report theo mốc, paper, handoff |
 | `assets/` | Sơ đồ kiến trúc, ảnh thương hiệu |
-| `.claude/Docs/` | Tài liệu kỹ thuật (kiến trúc/API/bối cảnh nghiên cứu) |
 | `LLMal/` *(không có trên GitHub)* | Gói bàn giao model: source, weights, dataset |
 
 ## 8. Nhóm

@@ -1,7 +1,7 @@
 # backend/ — operational notes
 
 Từ 2026-07-17, backend có **hai engine** sau một interface (`engine/` — xem
-`.claude/Docs/architecture.md` cho sơ đồ đầy đủ):
+`FEATURES.md` cho sơ đồ đầy đủ):
 
 - `engine/gnn.py` — **model LLMal THẬT** (checkpoint JE02), import pipeline trực tiếp từ
   gói bàn giao `LLMal/LLMal_package/LLMal`. Đây là đường ML chính thức — mọi nâng cấp
@@ -42,7 +42,7 @@ Quy tắc khi đụng `engine/gnn.py`:
 - Sau khi sửa: chạy `scripts/verify_gnn_engine.py` (48/48 = wiring đúng) +
   `scripts/prove_pipeline_equivalence.py` (glue ≡ CLI batch, bit-identical) + smoke e2e bằng
   một PE **lành** (vd. `WinHelloCPP.exe` trong cây Ghidra bundled) — tuyệt đối không dùng
-  mẫu độc thật inline (xem `.claude/rules/safety.md`).
+  mẫu độc thật inline (xem quy tắc an toàn của dự án (chỉ phân tích tĩnh)).
 
 ## Adding a new malware family — do all of these together
 
@@ -64,7 +64,7 @@ Touching only `FAMILY_SIGNATURES` leaves the family undemoable and untested. Ful
 
 ## Safety
 
-`pe_features.py` must never execute the binary it parses — see `.claude/rules/safety.md` for
+`pe_features.py` must never execute the binary it parses — see quy tắc an toàn của dự án (chỉ phân tích tĩnh) for
 the repo-wide rule. This module is the one most likely to be touched when extending
 extraction, so: LIEF parses bytes only, no `subprocess`/`os.system` calls on analyzed files.
 

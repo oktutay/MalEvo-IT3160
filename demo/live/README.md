@@ -32,7 +32,7 @@ symlink** nên upload chạy bình thường — đã kiểm chứng bằng file
 ## Quy tắc
 
 - **Không copy/`cp -L`/`tar` folder này** — dereference symlink = nhân bản mã độc sống ra
-  ngoài corpus (vi phạm `.claude/rules/safety.md`).
+  ngoài corpus (vi phạm quy tắc an toàn của dự án (chỉ phân tích tĩnh)).
 - **Không đổi đuôi thành `.exe`/`.dll`/`.scr`**.
 - Đã `.gitignore` (`live/*`) — kể cả symlink cũng không được commit.
 - Tạo lại sau khi đổi bộ mẫu: chạy lại script sinh link (xem "Sinh lại" trong

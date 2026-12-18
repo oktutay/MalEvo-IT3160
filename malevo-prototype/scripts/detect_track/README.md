@@ -48,4 +48,4 @@ bỏ cổng heuristic — xem `backend/engine/gnn.py`). Triển khai 2 tầng: x
 
 ## An toàn
 Mọi mẫu xử lý **tĩnh** (Ghidra/LIEF parse bytes, không thực thi). Không copy mẫu độc ra ngoài
-cây corpus. Xem `.claude/rules/safety.md`.
+cây corpus. Xem quy tắc an toàn của dự án (chỉ phân tích tĩnh).

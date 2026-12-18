@@ -6,7 +6,7 @@ engine chính, nên cài capa ở môi trường riêng (`uv tool install flare-
 CLI. Engine chính không import capa → không đụng dependency.
 
 AN TOÀN: capa phân tích TĨNH (disassemble bằng vivisect, KHÔNG thực thi file) — khớp
-`.claude/rules/safety.md`. Không có đường execute mẫu ở đây.
+quy tắc an toàn của dự án (chỉ phân tích tĩnh). Không có đường execute mẫu ở đây.
 
 Cấu hình (env, đều có mặc định):
     MALEVO_CAPA_BIN     đường dẫn binary capa (mặc định: tự dò uv-tools / PATH / ~/.local)

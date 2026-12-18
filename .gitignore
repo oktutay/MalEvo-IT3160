@@ -3,7 +3,7 @@
 # Thư mục LLMal/ chứa gói nghiên cứu ~29GB, trong đó có ~7.000 mẫu malware PE
 # SỐNG (LLMal/LLMal_package/data_malware/raw/{binaries,zips}).
 # TUYỆT ĐỐI KHÔNG commit/push — không bao giờ dùng `git add -f LLMal`.
-# Chi tiết: .claude/rules/safety.md và LLMal/LLMal_package/README_HANDOFF.md
+# Chi tiết: quy tắc an toàn của dự án (chỉ phân tích tĩnh) và LLMal/LLMal_package/README_HANDOFF.md
 # =============================================================================
 /LLMal/
 
