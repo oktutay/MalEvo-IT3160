@@ -1,8 +1,8 @@
 # demo/benign/ — PE LÀNH để demo
 
 Tất cả file `.exe` ở đây là **phần mềm LÀNH** (lấy từ Ghidra bundle) — an toàn, phân tích
-**tĩnh 100%** (Ghidra/LIEF đọc bytes, không bao giờ thực thi). File bị `.gitignore` (chỉ
-README này được commit). Xem quy tắc an toàn của dự án (chỉ phân tích tĩnh).
+**tĩnh 100%** (Ghidra/LIEF đọc bytes, không bao giờ thực thi). Các file này được commit
+trong repo công khai (kích thước tổng ~1,4 MB) để người xem tải về thử. Xem quy tắc an toàn của dự án (chỉ phân tích tĩnh).
 
 ## Dùng để demo cái gì
 
@@ -26,7 +26,7 @@ README này được commit). Xem quy tắc an toàn của dự án (chỉ phân
 | `pdb.exe` | Ghidra bundle | PE lành đơn giản (capa ra T1129 Shared Modules) |
 | `WinHelloCPP.exe` | Ghidra bundle | ⚠ đồ thị nhỏ/OOD → detector có thể chấm nhầm "malware" (giới hạn benign lạ đã biết) |
 
-## ⚠ Vì sao không có "mã độc unpacked" ở đây
+## ⚠ Vì sao không có mã độc ở đây
 quy tắc an toàn của dự án (chỉ phân tích tĩnh): không copy mẫu mã độc thực thi ra khỏi corpus / vào cây làm việc.
 Muốn demo ATT&CK trên mã độc unpacked thật → làm trong **VM cô lập**, dùng mẫu của nhóm,
 không đặt ở repo. Malware để demo ở đây là **tensor đã encode** trong `demo/malware/`.

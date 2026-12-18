@@ -1,8 +1,9 @@
-# Không commit payload test (PE lành copy từ Ghidra bundle + tensor malware đã encode
-# dẫn xuất từ corpus). CHỈ commit tài liệu: README của demo/, README từng folder, MANIFEST.
+# Repo công khai: commit PE LÀNH trong benign/ (từ Ghidra bundle, giấy phép Apache-2.0) để người xem demo.
+# KHÔNG BAO GIỜ commit mã độc: malware/ chỉ có tài liệu + MANIFEST (mã băm SHA-256), không có byte mẫu nào.
 benign/*
 malware/*
 !benign/README.md
+!benign/*.exe
 !malware/README.md
 !malware/MANIFEST.csv
 # live/ = SYMLINK trỏ vào mẫu PE sống trong corpus (không có byte nào ở đây, nhưng git sẽ

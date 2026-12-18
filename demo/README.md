@@ -1,5 +1,8 @@
 # demo/ — bộ file & hướng dẫn demo MalEvo
 
+> **Repo công khai:** chỉ `benign/*.exe` (PE lành, Ghidra bundle) được đưa lên để mọi người tự demo. Mẫu mã độc và tensor đã encode **không** có trong repo này (xem `malware/MANIFEST.csv` cho mã băm SHA-256, tự tải về từ MalwareBazaar trong môi trường cô lập nếu cần). Không bao giờ thực thi các file này.
+
+
 Bộ công cụ demo nhanh: file test sẵn + script chạy model thật. **Nội dung file bị gitignore**
 (PE lành copy từ Ghidra bundle, tensor mã độc đã encode) — chỉ `README.md` + `run_demo.py`
 được commit.
