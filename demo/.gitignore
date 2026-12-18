@@ -1,11 +1,16 @@
 # Repo công khai: commit PE LÀNH trong benign/ (từ Ghidra bundle, giấy phép Apache-2.0) để người xem demo.
-# KHÔNG BAO GIỜ commit mã độc: malware/ chỉ có tài liệu + MANIFEST (mã băm SHA-256), không có byte mẫu nào.
+# malware/ chỉ chứa tensor .pt đã encode (node_features/edge_index/edge_attr — dữ liệu số thuần,
+# KHÔNG thực thi được). TUYỆT ĐỐI KHÔNG đặt file .exe/.dll mã độc thật vào đây.
 benign/*
 malware/*
 !benign/README.md
 !benign/*.exe
 !malware/README.md
 !malware/MANIFEST.csv
+!malware/known/
+!malware/known/*.pt
+!malware/zeroday/
+!malware/zeroday/*.pt
 # live/ = SYMLINK trỏ vào mẫu PE sống trong corpus (không có byte nào ở đây, nhưng git sẽ
 # commit chính đường dẫn symlink → vẫn chặn tuyệt đối).
 live/*
